@@ -40,7 +40,7 @@ Looker Studio台帳とタイトルを安全に照合できた動画には正式I
 
 ## 動画生成AIワークショップ支援ツール
 
-`docs/workshop.html` では、従来Gemini Gemsとして提供していた6つの支援ツールを、APIキー不要の静的ページとして利用できます。
+`docs/workshop.html` では、従来Gemini Gemsとして提供していた6つの支援ツールを、Gemに依存しない静的ページとして利用できます。入力内容から依頼文を組み立て、システムプロンプトと一緒にコピーして、ChatGPT・Claude・Geminiなど任意の生成AIへ貼り付けて使います。APIキーは不要です。
 
 - PLAN：Workshop Designer
 - CREATE：Prompt Coach
@@ -49,4 +49,6 @@ Looker Studio台帳とタイトルを安全に照合できた動画には正式I
 - RELEASE：Ethics & Safety Checker
 - HELP：Troubleshooter
 
-完全版システムプロンプトは `source/workshop-gems` に保存しています。添付のGemエクスポートHTMLから再抽出する場合は、`node scripts/extract-workshop-gems.mjs /path/to/gemini_gems_data.html` を実行し、その後 `node scripts/sync-pages.mjs` で公開ファイルへ反映します。
+完全版システムプロンプトは `source/workshop-gems` が正本です。Gemの提供終了（2026年11月）に合わせ、Gem・Gemini固有の記述を外し、6ツール間で案内し合う形に改訂しています。編集後は `node scripts/sync-pages.mjs` で公開ファイルへ反映します。
+
+`scripts/extract-workshop-gems.mjs` は旧Gemのエクスポートから最初に取り込んだときのスクリプトです。再実行すると上記の改訂が上書きされるため、通常は使用しないでください。

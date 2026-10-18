@@ -5,7 +5,6 @@ const toolDefinitions = {
     title: "ワークショップを設計する",
     summary: "対象者・時間・環境から、教育目標に沿ったワークショップ全体を設計します。",
     useWhen: "開催構成、タイムテーブル、代替案までまとめたい時",
-    gemUrl: "https://gemini.google.com/gem/1Gfk8p-V-KWhb07Qn7kiKGeKZWH-1A3Fi?usp=sharing",
     fields: [
       ["audience", "誰を対象にしますか？", "例：臨床実習指導医、看護教員、多職種", true],
       ["participants", "参加人数は？", "例：30名", true, "input"],
@@ -23,7 +22,6 @@ const toolDefinitions = {
     title: "教育動画のPromptを作る",
     summary: "教育目標から逆算して、学習者に見せたい行動と医学的条件を動画生成Promptに落とし込みます。",
     useWhen: "教育用動画のPromptを最初から組み立てたい時",
-    gemUrl: "https://gemini.google.com/gem/1GXA-LtWnQ-LwORkY8G3Iu-OpTR3R2xlR?usp=sharing",
     fields: [
       ["audience", "誰が見る動画ですか？", "医学生、研修医、指導医、看護師、多職種など", true, "input"],
       ["goal", "何を学んでほしいですか？", "学習目標を記載してください。", true],
@@ -39,7 +37,6 @@ const toolDefinitions = {
     title: "生成結果からPromptを改善する",
     summary: "生成上の問題を分類し、モデルの限界とPromptの問題を切り分けて、最小限の修正版を作ります。",
     useWhen: "人物・動作・左右・会話・一貫性などが崩れた時",
-    gemUrl: "https://gemini.google.com/gem/1OVSApOck3M_-QJx-dexZjw1OIRAwBWtX?usp=sharing",
     fields: [
       ["original", "元のPrompt", "使用したPromptを貼り付けてください。", true],
       ["ai", "使用したAI", "Veo / Sora / Kling / LTX / Grok / その他", true, "input"],
@@ -54,7 +51,6 @@ const toolDefinitions = {
     title: "医学的な問題がないか確認する",
     summary: "症状、診察、手技、機器、行動、時系列などを教育目標との関係から確認します。",
     useWhen: "生成動画を教材として使う前に医学的妥当性を点検したい時",
-    gemUrl: "https://gemini.google.com/gem/1kUCzizHemt-E5dhL40wAC18zDj6Fxh18?usp=sharing",
     fields: [
       ["purpose", "動画の教育目的", "例：医学生に心停止前の状態悪化を認識させる", true],
       ["audience", "対象学習者", "例：医学科4年生", true, "input"],
@@ -70,7 +66,6 @@ const toolDefinitions = {
     title: "授業利用・公開前に安全性を確認する",
     summary: "個人情報、権利、AI表示、バイアス、公開範囲、Creative Commonsなどを確認します。",
     useWhen: "授業利用、Web公開、共有の可否を検討する時",
-    gemUrl: "https://gemini.google.com/gem/1PSvhN6lOXQpF2oblqgZS5D59CHay0HdL?usp=sharing",
     fields: [
       ["use", "何に使いますか？", "授業 / 研修 / 学会 / Web / SNS / その他", true, "input"],
       ["audience", "誰が見ますか？", "学習者限定 / 学内 / 会員限定 / 一般公開", true, "input"],
@@ -88,7 +83,6 @@ const toolDefinitions = {
     title: "ワークショップ中の問題に対応する",
     summary: "学習を止めないことを優先し、簡略化・グループ生成・事前素材などの代替策を提案します。",
     useWhen: "Wi-Fi、生成時間、クレジット、ログイン、品質の問題が起きた時",
-    gemUrl: "https://gemini.google.com/gem/1WpJIRKOYQWek-6LDEuM6PexJE7OK9b9b?usp=sharing",
     fields: [
       ["issue", "今、何が起きていますか？", "自由記載", true],
       ["during", "Workshop中ですか？", "はい / いいえ", true, "input"],
@@ -146,7 +140,7 @@ function sourceText() {
 }
 
 function packageText() {
-  return `# CineMed-AI Workshop Tool\n${active.name}\n\n# System Instructions\n${activePrompt}\n\n# Reference materials registered in the original Gem\n以下の資料はこのテキストには添付されていません。必要な場合は、利用権限を確認したうえで別途参照または添付してください。\n${sourceText()}\n\n${output.textContent}`;
+  return `# CineMed-AI Workshop Tool\n${active.name}\n\n# System Instructions\n${activePrompt}\n\n# Reference materials\n以下の資料はこのテキストには添付されていません。必要な場合は、利用権限を確認したうえで別途参照または添付してください。\n${sourceText()}\n\n${output.textContent}`;
 }
 
 async function copyText(text, button) {
@@ -181,7 +175,6 @@ async function selectTool(slug) {
   document.querySelector("#builder-stage").textContent = tool.stage;
   document.querySelector("#builder-title").textContent = tool.title;
   document.querySelector("#builder-description").textContent = tool.summary;
-  document.querySelector("#legacy-gem").href = tool.gemUrl;
   fieldsContainer.innerHTML = tool.fields.map(fieldMarkup).join("");
   fieldsContainer.querySelectorAll("input,textarea").forEach((control) => control.addEventListener("input", buildRequest));
   sourceList.innerHTML = active.sources.map((source) => `<li><a href="${source.url}" target="_blank" rel="noopener">${source.title} ↗</a></li>`).join("");
